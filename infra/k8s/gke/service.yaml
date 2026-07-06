@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sad-bardeen-47065f5c73-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: sad-bardeen-47065f5c73
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

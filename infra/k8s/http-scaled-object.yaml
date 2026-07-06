@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sad-bardeen-47065f5c73-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-850127-coll-250a0f1e25ff44f0ae6c46adc327d5a4/ # e.g. /infallible-naveen-... sad-bardeen-47065f5c73/
+  scaleTargetRef:
+    name: sad-bardeen-47065f5c73-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sad-bardeen-47065f5c73-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
